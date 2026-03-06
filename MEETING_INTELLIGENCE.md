@@ -8,11 +8,6 @@ The key narrative is:
 
 > Every company has too many meetings. Decisions get made verbally, action items live in people's heads, and follow-ups fall through the cracks. A meeting intelligence agent reads the transcript after the call, extracts every action item, assigns it to the right person, opens a task in the project tracker, and drafts the follow-up email — all running locally, so confidential discussions never leave the building.
 
-The model used is **LFM2-24B-A2B** (LiquidAI), which was chosen because:
-- It runs on a single consumer laptop (32 GB RAM, no GPU required)
-- It has native function-calling support
-- It is explicitly designed for agentic tool use and privacy-preserving workflows
-- It runs at 112 tok/s on CPU — fast enough for a live demo
 
 ---
 
@@ -33,7 +28,7 @@ All side effects are local files — no external APIs, no cloud services.
 
 ## Architecture
 
-Reuse the **exact same architecture** as `examples/local-coding-assistant`. The only things that change are:
+
 
 - The project name and CLI entry point
 - The `SYSTEM_PROMPT` in `context.py`
@@ -58,16 +53,19 @@ examples/meeting-intelligence-agent/
 ├── src/
 │   └── meeting_intelligence/
 │       ├── __init__.py
-│       ├── main.py                    # CLI (click), same pattern as lca
-│       ├── agent.py                   # agentic loop — copy verbatim from lca
-│       ├── config.py                  # Config dataclass — copy verbatim, rename env prefix to MIA_
+│       ├── main.py                    # CLI (click), 
+│       ├── agent.py                   # agentic loop
+│       ├── transcribe.py                   # agentic loop 
+│       ├── config.py                  # Config dataclass 
+prefix to MIA_
 │       ├── context.py                 # ContextManager (copy) + new SYSTEM_PROMPT
 │       ├── tools.py                   # 5 meeting intelligence tools (new)
 │       └── llm/
-│           ├── __init__.py            # get_llm_client factory — copy verbatim
-│           ├── base.py                # LLMResponse + LLMClient protocol — copy verbatim
-│           ├── anthropic_client.py    # copy verbatim from lca
-│           └── llama_client.py        # copy verbatim from lca
+│           ├── __init__.py            # get_llm_client factory 
+│           ├── base.py                # LLMResponse + LLMClient protocol 
+│           ├── anthropic_client.py    
+│           └── llama_client.py       
+│           └── gemini_client.py        
 ```
 
 ---
@@ -101,6 +99,7 @@ dependencies = [
     "openai>=1.50.0",
     "python-dotenv>=1.0.0",
     "click>=8.0.0",
+    "deepgram-sdk>=6.0.1",
 ]
 
 [project.scripts]

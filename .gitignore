@@ -5,3 +5,5 @@ __pycache__/
 data/tasks.json
 data/sent_emails.log
 data/summaries/
+data/hunar_audio.mp3
+MEETING_INTELLIGENCE.md
