@@ -58,7 +58,10 @@ uv sync
 **Non-interactive mode:**
 
 ```bash
- uv run mia --backend gemini --audio "data/hunar_audio.mp3"                
+ uv run mia \
+  --backend gemini \
+  --model gemini-3-flash-preview \
+  --audio data/hunar_audio.mp3         
 ```
 
 
