@@ -12,7 +12,7 @@ class LLMResponse:
 
 class LLMClient(Protocol):
     """
-    Minimal protocol that both Anthropic and llama.cpp backends implement.
+    Minimal protocol that both Anthropic , Geminiand llama.cpp backends implement.
     The agentic loop only talks to this interface.
     """
 
