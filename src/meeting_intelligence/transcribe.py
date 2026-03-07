@@ -1,10 +1,12 @@
 from deepgram import DeepgramClient
 import os
+from .config import Config, load_config
 
 
 def transcribe_audio(audio_file: str) -> str:
+    config = load_config()
     try:
-        deepgramClient = DeepgramClient(api_key=os.getenv("DEEPGRAM_API_KEY"))
+        deepgramClient = DeepgramClient(api_key=config.deepgram_api_key)
 
         with open(audio_file, "rb") as f:
             audio = f.read()
@@ -12,8 +14,8 @@ def transcribe_audio(audio_file: str) -> str:
 
         response = deepgramClient.listen.v1.media.transcribe_file(
             request=audio,
-            model="nova-3",
-            language="hi",
+            model=config.deepgram_model,
+            language=config.language,
             diarize=True,
             smart_format=True,
             paragraphs=True
